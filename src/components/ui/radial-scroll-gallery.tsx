@@ -17,7 +17,7 @@ const projects: DesignProject[] = [
     id: 1,
     title: "Jet Engine Blueprint",
     category: "Technical Illustration",
-    image: "/api/files/input_file_0.png",
+    image: "https://i.ibb.co.com/TMCcWTKN/jet-engine.png",
   },
   {
     id: 2,
