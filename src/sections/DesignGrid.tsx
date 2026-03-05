@@ -62,7 +62,7 @@ export function DesignGrid() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.05 }}
-              className="group relative aspect-square overflow-hidden rounded-2xl border border-ink/5 bg-white dark:bg-zinc-900/50 cursor-pointer shadow-sm hover:shadow-xl transition-all"
+              className="group relative aspect-square overflow-hidden rounded-2xl border border-ink/10 bg-ink/5 cursor-pointer shadow-sm hover:shadow-2xl transition-all"
             >
               <img
                 src={design.image}
@@ -70,7 +70,7 @@ export function DesignGrid() {
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-90 group-hover:opacity-100"
                 referrerPolicy="no-referrer"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500 flex flex-col justify-end p-6 border border-transparent group-hover:border-ink/50 rounded-2xl">
+              <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500 flex flex-col justify-end p-6 border border-transparent group-hover:border-ink/20 rounded-2xl">
                 <p className="text-[10px] font-mono text-paper uppercase tracking-widest mb-1">
                   {design.category}
                 </p>

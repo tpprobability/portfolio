@@ -11,7 +11,8 @@ import {
   Figma,
   Github,
   Chrome,
-  Wind
+  Wind,
+  Zap
 } from "lucide-react";
 
 const programmingLanguages = [
@@ -34,7 +35,7 @@ const tools = [
   { name: "GitHub", icon: Github },
   { name: "Canva", icon: Layout },
   { name: "Photoshop", icon: Layers },
-  { name: "Blender", icon: Cpu },
+  { name: "Antigravity", icon: Zap },
   { name: "Figma", icon: Figma },
   { name: "Google AI Studio", icon: Chrome },
 ];
@@ -54,10 +55,10 @@ export function TechStack() {
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.05 }}
-                  className="group flex flex-col items-center justify-center p-6 rounded-2xl border border-ink/5 bg-white dark:bg-zinc-900/50 hover:bg-zinc-50 dark:hover:bg-zinc-900 hover:border-ink/10 transition-all shadow-sm"
+                  className="group flex flex-col items-center justify-center p-6 rounded-2xl border border-ink/10 bg-ink/5 hover:bg-ink hover:shadow-2xl transition-all"
                 >
-                  <tech.icon className={`w-8 h-8 mb-3 ${tech.color} transition-transform group-hover:scale-110`} />
-                  <span className="text-xs font-medium text-zinc-500 group-hover:text-ink transition-colors">
+                  <tech.icon className={`w-8 h-8 mb-3 ${tech.color} transition-transform group-hover:scale-110 group-hover:text-paper`} />
+                  <span className="text-xs font-medium text-zinc-500 group-hover:text-paper transition-colors">
                     {tech.name}
                   </span>
                 </motion.div>
@@ -75,10 +76,10 @@ export function TechStack() {
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.05 }}
-                  className="group flex flex-col items-center justify-center p-6 rounded-2xl border border-ink/5 bg-white dark:bg-zinc-900/50 hover:bg-zinc-50 dark:hover:bg-zinc-900 hover:border-ink/10 transition-all shadow-sm"
+                  className="group flex flex-col items-center justify-center p-6 rounded-2xl border border-ink/10 bg-ink/5 hover:bg-ink hover:shadow-2xl transition-all"
                 >
-                  <tech.icon className={`w-8 h-8 mb-3 ${tech.color} transition-transform group-hover:scale-110`} />
-                  <span className="text-xs font-medium text-zinc-500 group-hover:text-ink transition-colors">
+                  <tech.icon className={`w-8 h-8 mb-3 ${tech.color} transition-transform group-hover:scale-110 group-hover:text-paper`} />
+                  <span className="text-xs font-medium text-zinc-500 group-hover:text-paper transition-colors">
                     {tech.name}
                   </span>
                 </motion.div>
@@ -96,10 +97,10 @@ export function TechStack() {
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.05 }}
-                  className="group flex flex-col items-center justify-center p-6 rounded-2xl border border-ink/5 bg-white dark:bg-zinc-900/50 hover:bg-zinc-50 dark:hover:bg-zinc-900 hover:border-ink/10 transition-all shadow-sm"
+                  className="group flex flex-col items-center justify-center p-6 rounded-2xl border border-ink/10 bg-ink/5 hover:bg-ink hover:shadow-2xl transition-all"
                 >
-                  <tool.icon className="w-6 h-6 mb-3 text-zinc-400 group-hover:text-ink transition-colors" />
-                  <span className="text-xs font-medium text-zinc-500 group-hover:text-ink transition-colors text-center">
+                  <tool.icon className="w-6 h-6 mb-3 text-zinc-400 group-hover:text-paper transition-colors" />
+                  <span className="text-xs font-medium text-zinc-500 group-hover:text-paper transition-colors text-center">
                     {tool.name}
                   </span>
                 </motion.div>

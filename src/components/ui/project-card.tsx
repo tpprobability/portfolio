@@ -23,17 +23,17 @@ export function ProjectCard({
     <motion.div
       whileHover={{ y: -5 }}
       className={cn(
-        "group relative overflow-hidden rounded-2xl border border-ink/5 bg-white dark:bg-zinc-900/50 p-6 transition-all hover:border-ink/20 hover:shadow-xl dark:hover:border-ink/20",
+        "group relative overflow-hidden rounded-2xl border border-ink/10 bg-ink/5 p-6 transition-all hover:bg-ink hover:shadow-2xl",
         className
       )}
     >
-      <div className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-ink/5 blur-3xl transition-all group-hover:bg-ink/10" />
+      <div className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-ink/5 blur-3xl transition-all group-hover:bg-paper/10" />
       
       <div className="relative z-10">
-        <h3 className="text-xl font-bold text-ink mb-2 group-hover:text-zinc-700 transition-colors">
+        <h3 className="text-xl font-bold text-ink mb-2 group-hover:text-paper transition-colors">
           {title}
         </h3>
-        <p className="text-zinc-500 text-sm mb-4 line-clamp-2">
+        <p className="text-zinc-500 text-sm mb-4 line-clamp-2 group-hover:text-paper/70 transition-colors">
           {description}
         </p>
         
@@ -41,7 +41,7 @@ export function ProjectCard({
           {tags.map((tag) => (
             <span
               key={tag}
-              className="px-2 py-1 text-[10px] font-mono uppercase tracking-wider rounded-md bg-paper text-zinc-600 border border-ink/5"
+              className="px-2 py-1 text-[10px] font-mono uppercase tracking-wider rounded-md bg-ink/5 text-zinc-600 border border-ink/5 group-hover:bg-paper/10 group-hover:text-paper group-hover:border-paper/20 transition-all"
             >
               {tag}
             </span>
@@ -54,7 +54,7 @@ export function ProjectCard({
               href={github}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-zinc-400 hover:text-ink transition-colors"
+              className="text-zinc-400 hover:text-ink group-hover:text-paper group-hover:hover:text-paper/80 transition-colors"
             >
               <Github className="w-5 h-5" />
             </a>
@@ -64,7 +64,7 @@ export function ProjectCard({
               href={demo}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-zinc-400 hover:text-ink transition-colors"
+              className="text-zinc-400 hover:text-ink group-hover:text-paper group-hover:hover:text-paper/80 transition-colors"
             >
               <ExternalLink className="w-5 h-5" />
             </a>

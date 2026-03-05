@@ -17,31 +17,31 @@ const projects: DesignProject[] = [
     id: 1,
     title: "Jet Engine Blueprint",
     category: "Technical Illustration",
-    image: "images/jet_engine.png",
+    image: "/api/files/input_file_0.png",
   },
   {
     id: 2,
     title: "Bytes Creative Studio",
     category: "Branding & Identity",
-    image: "images/bytes.png",
+    image: "/api/files/input_file_1.png",
   },
   {
     id: 3,
     title: "Root% Design Studio",
     category: "Logo Design",
-    image: "images/root.png",
+    image: "/api/files/input_file_2.png",
   },
   {
     id: 4,
     title: "NYC Anywhere Studio",
     category: "Visual Identity",
-    image: "images/nyc.png",
+    image: "/api/files/input_file_3.png",
   },
   {
     id: 5,
     title: "Wesstjett Thumbnail",
     category: "Social Media Design",
-    image: "images/“She’s.png",
+    image: "/api/files/input_file_4.png",
   },
 ];
 

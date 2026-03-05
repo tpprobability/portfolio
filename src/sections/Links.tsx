@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Github, Linkedin, Instagram, Twitter, Mail } from "lucide-react";
+import { cn } from "@/src/lib/utils";
 
 const socialLinks = [
   { name: "GitHub", icon: Github, href: "https://github.com", color: "group-hover:text-ink group-hover:shadow-lg" },
@@ -33,7 +34,10 @@ export function Links() {
               transition={{ delay: i * 0.1 }}
               className="group flex flex-col items-center gap-3 text-zinc-400 transition-all"
             >
-              <div className={`p-5 rounded-full border border-ink/5 bg-white dark:bg-zinc-900/50 transition-all duration-300 ${link.color}`}>
+              <div className={cn(
+                "p-6 rounded-2xl border border-ink/10 bg-ink/5 transition-all duration-300 group-hover:bg-ink group-hover:shadow-2xl group-hover:text-paper",
+                link.color
+              )}>
                 <link.icon className="w-7 h-7" />
               </div>
               <span className="text-xs font-mono uppercase tracking-widest group-hover:text-ink transition-colors">{link.name}</span>
