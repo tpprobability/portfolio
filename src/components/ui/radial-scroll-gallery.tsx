@@ -23,25 +23,25 @@ const projects: DesignProject[] = [
     id: 2,
     title: "Bytes Creative Studio",
     category: "Branding & Identity",
-    image: "/api/files/input_file_1.png",
+    image: "https://i.ibb.co.com/Mxtb6mGz/bytes.png",
   },
   {
     id: 3,
     title: "Root% Design Studio",
     category: "Logo Design",
-    image: "/api/files/input_file_2.png",
+    image: "https://i.ibb.co.com/zWHsptgY/root.png",
   },
   {
     id: 4,
     title: "NYC Anywhere Studio",
     category: "Visual Identity",
-    image: "/api/files/input_file_3.png",
+    image: "https://i.ibb.co.com/Jw5xnWSm/nyc.png",
   },
   {
     id: 5,
     title: "Wesstjett Thumbnail",
     category: "Social Media Design",
-    image: "/api/files/input_file_4.png",
+    image: "https://i.ibb.co.com/XrG6RJhR/She-s.png",
   },
 ];
 
