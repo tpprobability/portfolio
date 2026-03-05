@@ -1,42 +1,57 @@
-import { motion } from "framer-motion";
-import { cn } from "@/src/lib/utils";
+"use client";
 
-export function BackgroundPaths({ className }: { className?: string }) {
+import { motion } from "framer-motion";
+
+function FloatingPaths({ position }: { position: number }) {
+  const paths = Array.from({ length: 36 }, (_, i) => ({
+    id: i,
+    d: `M-${380 - i * 5 * position} -${189 + i * 6}C-${
+      380 - i * 5 * position
+    } -${189 + i * 6} -${312 - i * 5 * position} ${216 - i * 6} ${
+      152 - i * 5 * position
+    } ${343 - i * 6}C${616 - i * 5 * position} ${470 - i * 6} ${
+      684 - i * 5 * position
+    } ${875 - i * 6} ${684 - i * 5 * position} ${875 - i * 6}`,
+    width: 0.5 + i * 0.03,
+  }));
+
   return (
-    <div className={cn("absolute inset-0 -z-10 overflow-hidden", className)}>
+    <div className="absolute inset-0 pointer-events-none">
       <svg
-        className="absolute h-full w-full opacity-[0.08]"
-        viewBox="0 0 100 100"
-        preserveAspectRatio="none"
+        className="w-full h-full text-ink opacity-[0.15]"
+        viewBox="0 0 696 316"
+        fill="none"
       >
-        <defs>
-          <linearGradient id="path-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="rgba(0, 0, 0, 0)" />
-            <stop offset="50%" stopColor="rgba(0, 0, 0, 1)" />
-            <stop offset="100%" stopColor="rgba(0, 0, 0, 0)" />
-          </linearGradient>
-        </defs>
-        {[...Array(6)].map((_, i) => (
+        {paths.map((path) => (
           <motion.path
-            key={i}
-            d={`M -20 ${20 + i * 15} Q 50 ${10 + i * 20} 120 ${20 + i * 15}`}
-            stroke="url(#path-gradient)"
-            strokeWidth="0.2"
-            fill="none"
-            initial={{ pathLength: 0, pathOffset: 0 }}
+            key={path.id}
+            d={path.d}
+            stroke="currentColor"
+            strokeWidth={path.width}
+            strokeOpacity={0.1 + path.id * 0.03}
+            initial={{ pathLength: 0.3, opacity: 0.6 }}
             animate={{
-              pathLength: [0.2, 0.5, 0.2],
-              pathOffset: [0, 1],
+              pathLength: 1,
+              opacity: [0.3, 0.6, 0.3],
+              pathOffset: [0, 1, 0],
             }}
             transition={{
-              duration: 15 + i * 2,
-              repeat: Infinity,
+              duration: 20 + Math.random() * 10,
+              repeat: Number.POSITIVE_INFINITY,
               ease: "linear",
             }}
           />
         ))}
       </svg>
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-paper/50 to-paper" />
+    </div>
+  );
+}
+
+export function BackgroundPaths() {
+  return (
+    <div className="absolute inset-0 -z-10 overflow-hidden">
+      <FloatingPaths position={1} />
+      <FloatingPaths position={-1} />
     </div>
   );
 }
