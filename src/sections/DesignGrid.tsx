@@ -6,7 +6,7 @@ const designs = [
   {
     title: "Gaming Thumbnail",
     category: "YouTube Thumbnails",
-    image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=800&auto=format&fit=crop",
+    image: "https://i.ibb.co.com/yFTf3jLP/valorant-thumbnail-2.png",
   },
   {
     title: "Minimalist Poster",
