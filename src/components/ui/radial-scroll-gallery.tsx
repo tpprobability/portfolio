@@ -1,6 +1,8 @@
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { motion, AnimatePresence } from "framer-motion";
+import { X } from "lucide-react";
 import { cn } from "@/src/lib/utils";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -17,37 +19,38 @@ const projects: DesignProject[] = [
     id: 1,
     title: "Jet Engine Blueprint",
     category: "Technical Illustration",
-    image: "https://i.ibb.co.com/TMCcWTKN/jet-engine.png",
+    image: "/api/files/input_file_0.png",
   },
   {
     id: 2,
     title: "Bytes Creative Studio",
     category: "Branding & Identity",
-    image: "https://i.ibb.co.com/Mxtb6mGz/bytes.png",
+    image: "/api/files/input_file_1.png",
   },
   {
     id: 3,
     title: "Root% Design Studio",
     category: "Logo Design",
-    image: "https://i.ibb.co.com/zWHsptgY/root.png",
+    image: "/api/files/input_file_2.png",
   },
   {
     id: 4,
     title: "NYC Anywhere Studio",
     category: "Visual Identity",
-    image: "https://i.ibb.co.com/Jw5xnWSm/nyc.png",
+    image: "/api/files/input_file_3.png",
   },
   {
     id: 5,
     title: "Wesstjett Thumbnail",
     category: "Social Media Design",
-    image: "https://i.ibb.co.com/XrG6RJhR/She-s.png",
+    image: "/api/files/input_file_4.png",
   },
 ];
 
 export function RadialScrollGallery() {
   const containerRef = useRef<HTMLDivElement>(null);
   const galleryRef = useRef<HTMLDivElement>(null);
+  const [selectedProject, setSelectedProject] = useState<DesignProject | null>(null);
 
   useEffect(() => {
     if (!containerRef.current || !galleryRef.current) return;
@@ -101,6 +104,7 @@ export function RadialScrollGallery() {
         {projects.map((project, i) => (
           <div
             key={project.id}
+            onClick={() => setSelectedProject(project)}
             className="gallery-item absolute -translate-x-1/2 -translate-y-1/2 w-48 h-64 md:w-64 md:h-80 group cursor-pointer"
           >
             <div className="relative w-full h-full overflow-hidden rounded-2xl border border-ink/10 bg-white dark:bg-zinc-900 transition-transform duration-500 group-hover:scale-110 shadow-lg">
@@ -120,6 +124,51 @@ export function RadialScrollGallery() {
           </div>
         ))}
       </div>
+
+      <AnimatePresence>
+        {selectedProject && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setSelectedProject(null)}
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-ink/95 p-4 md:p-10 backdrop-blur-sm"
+          >
+            <motion.button
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+              className="absolute top-6 right-6 text-paper/60 hover:text-paper transition-colors z-[110]"
+              onClick={() => setSelectedProject(null)}
+            >
+              <X className="w-8 h-8" />
+            </motion.button>
+
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.9, y: 20 }}
+              transition={{ type: "spring", damping: 25, stiffness: 300 }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative max-w-5xl w-full max-h-[90vh] flex flex-col items-center"
+            >
+              <img
+                src={selectedProject.image}
+                alt={selectedProject.title}
+                className="w-full h-full object-contain rounded-lg shadow-2xl"
+                referrerPolicy="no-referrer"
+              />
+              <div className="mt-6 text-center">
+                <p className="text-xs font-mono text-paper/50 uppercase tracking-[0.3em] mb-2">
+                  {selectedProject.category}
+                </p>
+                <h3 className="text-2xl md:text-3xl font-bold text-paper tracking-tight">
+                  {selectedProject.title}
+                </h3>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

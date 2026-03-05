@@ -1,4 +1,6 @@
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { X } from "lucide-react";
 
 const designs = [
   {
@@ -44,6 +46,8 @@ const designs = [
 ];
 
 export function DesignGrid() {
+  const [selectedDesign, setSelectedDesign] = useState<typeof designs[0] | null>(null);
+
   return (
     <section className="py-24 px-6 bg-paper">
       <div className="container max-w-7xl mx-auto">
@@ -62,6 +66,7 @@ export function DesignGrid() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.05 }}
+              onClick={() => setSelectedDesign(design)}
               className="group relative aspect-square overflow-hidden rounded-2xl border border-ink/10 bg-ink/5 cursor-pointer shadow-sm hover:shadow-2xl transition-all"
             >
               <img
@@ -80,6 +85,51 @@ export function DesignGrid() {
           ))}
         </div>
       </div>
+
+      <AnimatePresence>
+        {selectedDesign && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setSelectedDesign(null)}
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-ink/95 p-4 md:p-10 backdrop-blur-sm"
+          >
+            <motion.button
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+              className="absolute top-6 right-6 text-paper/60 hover:text-paper transition-colors z-[110]"
+              onClick={() => setSelectedDesign(null)}
+            >
+              <X className="w-8 h-8" />
+            </motion.button>
+
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.9, y: 20 }}
+              transition={{ type: "spring", damping: 25, stiffness: 300 }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative max-w-5xl w-full max-h-[90vh] flex flex-col items-center"
+            >
+              <img
+                src={selectedDesign.image}
+                alt={selectedDesign.title}
+                className="w-full h-full object-contain rounded-lg shadow-2xl"
+                referrerPolicy="no-referrer"
+              />
+              <div className="mt-6 text-center">
+                <p className="text-xs font-mono text-paper/50 uppercase tracking-[0.3em] mb-2">
+                  {selectedDesign.category}
+                </p>
+                <h3 className="text-2xl md:text-3xl font-bold text-paper tracking-tight">
+                  {selectedDesign.title}
+                </h3>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }
