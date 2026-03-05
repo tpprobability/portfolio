@@ -18,7 +18,7 @@ function FloatingPaths({ position }: { position: number }) {
   return (
     <div className="absolute inset-0 pointer-events-none">
       <svg
-        className="w-full h-full text-ink opacity-[0.15]"
+        className="w-full h-full text-slate-950 dark:text-white opacity-[0.15]"
         viewBox="0 0 696 316"
         fill="none"
       >
@@ -49,7 +49,7 @@ function FloatingPaths({ position }: { position: number }) {
 
 export function BackgroundPaths() {
   return (
-    <div className="absolute inset-0 -z-10 overflow-hidden">
+    <div className="absolute inset-0 overflow-hidden">
       <FloatingPaths position={1} />
       <FloatingPaths position={-1} />
     </div>

@@ -1,10 +1,10 @@
 import { motion } from "framer-motion";
-import { Github, Linkedin, Instagram, Twitter, Mail } from "lucide-react";
+import { Github, Instagram, Twitter, Mail } from "lucide-react";
 import { cn } from "@/src/lib/utils";
 
 const socialLinks = [
   { name: "GitHub", icon: Github, href: "https://github.com", color: "group-hover:text-ink group-hover:shadow-lg" },
-  { name: "LinkedIn", icon: Linkedin, href: "https://linkedin.com", color: "group-hover:text-ink group-hover:shadow-lg" },
+  { name: "Gmail", icon: Mail, href: "mailto:rasad@gmail.com", color: "group-hover:text-ink group-hover:shadow-lg" },
   { name: "Instagram", icon: Instagram, href: "https://instagram.com", color: "group-hover:text-ink group-hover:shadow-lg" },
 ];
 

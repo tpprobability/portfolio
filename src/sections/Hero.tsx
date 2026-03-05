@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Button } from "@/src/components/ui/button";
+import { BackgroundPaths } from "@/src/components/ui/background-paths";
 import { Github, ArrowRight } from "lucide-react";
 import { ThemeToggle } from "@/src/components/ui/theme-toggle";
 
@@ -13,6 +14,7 @@ export function Hero() {
 
   return (
     <section className="relative min-h-screen flex items-center justify-center px-6 pt-20 overflow-hidden">
+      <BackgroundPaths />
       
       {/* Theme Toggle Positioned Top Right */}
       <div className="absolute top-8 right-8 z-50">
