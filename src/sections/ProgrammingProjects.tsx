@@ -3,16 +3,16 @@ import { ProjectCard } from "@/src/components/ui/project-card";
 
 const projects = [
   {
-    title: "Aether AI Assistant",
-    description: "A high-performance AI tool built with Python and C++ for local LLM inference and automation.",
-    tags: ["C++", "Python", "PyTorch", "CUDA"],
-    github: "https://github.com",
+    title: "Animated Map",
+    description: "A AI tool for travel view",
+    tags: ["tsx", "js", "ts"],
+    github: "https://github.com/tpprobability/animatedmap",
     demo: "https://example.com",
   },
   {
-    title: "Cybercord Automation",
-    description: "Advanced Discord automation bot with custom plugin support and real-time analytics dashboard.",
-    tags: ["JavaScript", "Node.js", "Discord.js", "Redis"],
+    title: "Terminal Games",
+    description: "Games for the terminal",
+    tags: ["python"],
     github: "https://github.com",
   },
   {
