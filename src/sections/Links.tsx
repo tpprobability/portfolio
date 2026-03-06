@@ -1,10 +1,11 @@
 import { motion } from "framer-motion";
-import { Github, Instagram, Twitter, Mail } from "lucide-react";
+import { Github, Twitter, Mail } from "lucide-react";
 import { cn } from "@/src/lib/utils";
 
 const socialLinks = [
-  { name: "GitHub", icon: Github, href: "https://github.com/tpprobability", color: "group-hover:text-ink group-hover:shadow-lg" },
-  { name: "Gmail", icon: Mail, href: "mailto:tpprobability@gmail.com", color: "group-hover:text-ink group-hover:shadow-lg" },
+  { name: "GitHub", icon: Github, href: "https://github.com", color: "group-hover:text-ink group-hover:shadow-lg" },
+  { name: "Gmail", icon: Mail, href: "mailto:rasad@gmail.com", color: "group-hover:text-ink group-hover:shadow-lg" },
+];
 
 export function Links() {
   return (

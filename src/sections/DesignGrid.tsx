@@ -6,42 +6,42 @@ const designs = [
   {
     title: "Gaming Thumbnail",
     category: "YouTube Thumbnails",
-    image: "https://i.ibb.co.com/yFTf3jLP/valorant-thumbnail-2.png",
+    image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=800&auto=format&fit=crop",
   },
   {
-    title: "Gaming Thumbnail",
-    category: "Youtube Thumbnail(Illustration)",
-    image: "https://i.ibb.co.com/7dkhF6Jq/idk.png",
+    title: "Minimalist Poster",
+    category: "Poster Designs",
+    image: "https://images.unsplash.com/photo-1572044162444-ad60f128bde2?q=80&w=800&auto=format&fit=crop",
   },
   {
-    title: "Thumbnails",
-    category: "YouTube Thumbnails",
-    image: "https://i.ibb.co.com/35P6zdKY/Cristiano-Ronaldo.png",
+    title: "Corporate Banner",
+    category: "Branding Graphics",
+    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=800&auto=format&fit=crop",
   },
   {
-    title: "Thumbnails",
-    category: "YouTube Thumbnails",
-    image: "https://i.ibb.co.com/VYdyDqXK/I-almost-died.png",
+    title: "Instagram Story Pack",
+    category: "Social Media Designs",
+    image: "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?q=80&w=800&auto=format&fit=crop",
   },
   {
-    title: "Thumbnails",
-    category: "YouTube Thumbnails",
-    image: "https://i.ibb.co.com/xqzdmq97/yt-thumb.png",
+    title: "Abstract Digital Art",
+    category: "Digital Art",
+    image: "https://images.unsplash.com/photo-1618005198919-d3d4b5a92ead?q=80&w=800&auto=format&fit=crop",
   },
   {
     title: "Modern Logo Design",
     category: "Branding Graphics",
-    image: "https://i.ibb.co.com/Y7D00VYf/circle.png",
+    image: "https://images.unsplash.com/photo-1626785774625-ddc7c82a1e5c?q=80&w=800&auto=format&fit=crop",
   },
   {
-    title: "Gaming Thumbnail",
+    title: "Tech Event Flyer",
+    category: "Poster Designs",
+    image: "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?q=80&w=800&auto=format&fit=crop",
+  },
+  {
+    title: "Stream Overlay",
     category: "YouTube Thumbnails",
-    image: "https://i.ibb.co.com/XxsjsB9F/af-HFq-S2.jpg",
-  },
-  {
-    title: "Modern Logo Design",
-    category: "Branding Graphics",
-    image: "https://i.ibb.co.com/KpYjxLDJ/maq.png",
+    image: "https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=800&auto=format&fit=crop",
   },
 ];
 

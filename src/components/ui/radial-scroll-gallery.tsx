@@ -16,34 +16,34 @@ interface DesignProject {
 
 const projects: DesignProject[] = [
   {
-    id: 2,
+    id: 1,
     title: "Jet Engine Blueprint",
     category: "Technical Illustration",
-    image: "https://i.ibb.co.com/TMCcWTKN/jet-engine.png",
+    image: "/api/files/input_file_0.png",
+  },
+  {
+    id: 2,
+    title: "Bytes Creative Studio",
+    category: "Branding & Identity",
+    image: "/api/files/input_file_1.png",
   },
   {
     id: 3,
-    title: "Bytes Creative Studio",
-    category: "Branding & Identity",
-    image: "https://i.ibb.co.com/Mxtb6mGz/bytes.png",
+    title: "Root% Design Studio",
+    category: "Logo Design",
+    image: "/api/files/input_file_2.png",
   },
   {
     id: 4,
-    title: "Root% Design Studio",
-    category: "Logo Design",
-    image: "https://i.ibb.co.com/zWHsptgY/root.png",
+    title: "NYC Anywhere Studio",
+    category: "Visual Identity",
+    image: "/api/files/input_file_3.png",
   },
   {
     id: 5,
-    title: "NYC Anywhere Studio",
-    category: "Visual Identity",
-    image: "https://i.ibb.co.com/Jw5xnWSm/nyc.png",
-  },
-  {
-    id: 1,
     title: "Wesstjett Thumbnail",
     category: "Social Media Design",
-    image: "https://i.ibb.co.com/XrG6RJhR/She-s.png",
+    image: "/api/files/input_file_4.png",
   },
 ];
 
