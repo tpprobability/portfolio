@@ -7,7 +7,7 @@ const projects = [
     description: "A AI tool for travel view",
     tags: ["React", "TypeScript", "Tailwind CSS", "Node.js"],
     github: "https://github.com/tpprobability/animatedmap",
-    demo: "https://example.com",
+    demo: "https://animatedmap.vercel.app/",
   },
   {
     title: "Terminal Games",
@@ -16,8 +16,8 @@ const projects = [
     github: "https://github.com/tpprobability/Terminal-Arcade_.",
   },
   {
-    title: "Animated Map",
-    description: "A lightweight, GPU-accelerated rendering engine for web-based creative tools and visualizers.",
+    title: "Inkxyz",
+    description: "An e-commerce website",
     tags: ["JavaScript", "WebGL", "HTML", "CSS"],
     github: "https://github.com/tpprobability/inkxyz",
     demo: "https://test-iota-flame-45.vercel.app/",
