@@ -3,7 +3,6 @@ import { Hero } from "./sections/Hero";
 import { About } from "./sections/About";
 import { ProgrammingProjects } from "./sections/ProgrammingProjects";
 import { RadialScrollGallery } from "./components/ui/radial-scroll-gallery";
-import { DesignGrid } from "./sections/DesignGrid";
 import { TechStack } from "./sections/TechStack";
 import { Links } from "./sections/Links";
 import { Footer } from "./sections/Footer";
@@ -32,7 +31,6 @@ export default function App() {
               <About />
               <ProgrammingProjects />
               <RadialScrollGallery />
-              <DesignGrid />
               <TechStack />
               <Links />
             </main>

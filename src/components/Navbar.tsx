@@ -6,7 +6,7 @@ const navLinks = [
   { label: "About", href: "#about" },
   { label: "Projects", href: "#projects" },
   { label: "Design", href: "#design" },
-  { label: "Tech Stack", href: "#stack" },
+  { label: "Stack", href: "#stack" },
 ];
 
 export function Navbar() {
@@ -33,7 +33,7 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-ink/10 bg-paper/85 backdrop-blur-md transition-colors duration-300">
-      {/* Strict 3-zone top bar: Brand wordmark — 4 nav links — 1 primary CTA */}
+      {/* Strict 3-zone top bar: Brand wordmark, 4 nav links, 1 primary CTA */}
       <div className="container max-w-7xl mx-auto h-14 px-4 sm:px-6 flex items-center justify-between gap-8">
         <a
           href="#top"
@@ -58,7 +58,7 @@ export function Navbar() {
                 e.preventDefault();
                 handleNavClick(item.href);
               }}
-              className="text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:text-ink dark:hover:text-paper transition-colors whitespace-nowrap shrink-0 underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/50 rounded-sm"
+              className="text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:text-ink transition-colors whitespace-nowrap shrink-0 underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/50 rounded-sm"
             >
               {item.label}
             </a>

@@ -59,7 +59,7 @@ export function ProjectCard({
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`View ${title} source code on GitHub`}
-            className="inline-flex items-center justify-center min-w-[40px] min-h-[40px] -ml-2 rounded-md text-zinc-600 dark:text-zinc-400 hover:text-ink dark:hover:text-paper group-hover:text-paper group-hover:hover:opacity-80 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/50"
+            className="inline-flex items-center justify-center min-w-[40px] min-h-[40px] -ml-2 rounded-md text-zinc-600 dark:text-zinc-400 hover:text-ink group-hover:text-paper group-hover:hover:opacity-80 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/50"
           >
             <Github className="w-5 h-5" />
           </a>
@@ -70,7 +70,7 @@ export function ProjectCard({
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Open ${title} live demo`}
-            className="inline-flex items-center justify-center min-w-[40px] min-h-[40px] rounded-md text-zinc-600 dark:text-zinc-400 hover:text-ink dark:hover:text-paper group-hover:text-paper group-hover:hover:opacity-80 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/50"
+            className="inline-flex items-center justify-center min-w-[40px] min-h-[40px] rounded-md text-zinc-600 dark:text-zinc-400 hover:text-ink group-hover:text-paper group-hover:hover:opacity-80 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/50"
           >
             <ExternalLink className="w-5 h-5" />
           </a>

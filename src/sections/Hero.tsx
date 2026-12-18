@@ -17,7 +17,7 @@ export function Hero() {
     "Python",
     "Web Development",
     "Graphic Design",
-    "UI Design",
+    "Thumbnails",
   ];
 
   return (
@@ -52,15 +52,14 @@ export function Hero() {
           </p>
 
           <h1 className="text-[clamp(2.25rem,6vw,5.25rem)] leading-[1.06] font-bold tracking-tighter text-ink mb-6 text-balance">
-            Rasad —{" "}
-            <span className="font-serif italic">
-              Developer &amp; Graphic Designer
+            Rasad{" "}
+            <span className="block font-serif italic mt-1">
+              Software Developer &amp; Designer
             </span>
           </h1>
 
           <p className="text-base sm:text-lg md:text-xl text-zinc-700 dark:text-zinc-300 max-w-2xl mx-auto mb-8 sm:mb-10 leading-relaxed">
-            Creating powerful software and visually engaging designs. Crafting
-            digital products with a focus on performance and aesthetics.
+            I build desktop and web utilities in C++, Python, and TypeScript, alongside minimalist brand marks and YouTube thumbnails.
           </p>
 
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 max-w-md sm:max-w-none mx-auto">
@@ -69,25 +68,31 @@ export function Hero() {
               className="w-full sm:w-auto min-h-[44px] group cursor-pointer"
               onClick={() => scrollTo("projects")}
             >
-              View Projects
+              GitHub Projects
               <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </Button>
             <Button
               variant="secondary"
               size="lg"
               className="w-full sm:w-auto min-h-[44px] cursor-pointer"
-              onClick={() => scrollTo("projects")}
+              asChild
             >
-              <Github className="mr-2 w-5 h-5" />
-              GitHub
+              <a
+                href="https://github.com"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Github className="mr-2 w-5 h-5" />
+                GitHub
+              </a>
             </Button>
             <Button
               variant="ghost"
               size="lg"
               className="w-full sm:w-auto min-h-[44px] cursor-pointer"
-              onClick={() => scrollTo("contact")}
+              onClick={() => scrollTo("design")}
             >
-              Contact
+              Graphics &amp; Thumbnails
             </Button>
           </div>
         </motion.div>

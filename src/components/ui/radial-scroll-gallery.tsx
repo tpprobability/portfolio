@@ -1,312 +1,575 @@
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { motion, AnimatePresence } from "framer-motion";
-import { ImageOff, X } from "lucide-react";
+import { ImageOff, LayoutGrid, Orbit } from "lucide-react";
+import {
+  MediaLightbox,
+  type ShowcaseItem,
+} from "@/src/components/ui/media-lightbox";
 
 gsap.registerPlugin(ScrollTrigger);
 
-interface DesignProject {
-  id: number;
-  title: string;
-  category: string;
-  image: string;
+type CategoryFilter = "all" | "graphics" | "thumbnails";
+type ViewMode = "orbit" | "grid";
+
+interface VisualWork extends ShowcaseItem {
+  id: string;
+  kind: "graphics" | "thumbnails";
+  aspect: "square" | "video";
 }
 
-const projects: DesignProject[] = [
+const visualWorks: VisualWork[] = [
   {
-    id: 1,
-    title: "Jet Engine Blueprint",
-    category: "Technical Illustration",
-    image: "/api/files/input_file_0.png",
+    id: "maq",
+    title: "maq.",
+    category: "Brand Identity",
+    note: "Fashion Store",
+    kind: "graphics",
+    aspect: "square",
+    image: "/assets/aistudio/maq._3aca603c.png",
   },
   {
-    id: 2,
-    title: "Bytes Creative Studio",
-    category: "Branding & Identity",
-    image: "/api/files/input_file_1.png",
+    id: "ronaldo",
+    title: "He, Returned? (Cristiano Ronaldo)",
+    category: "Football Thumbnail",
+    note: "16:9",
+    kind: "thumbnails",
+    aspect: "video",
+    image: "/assets/aistudio/Cristiano_Ronaldo_87d08a41.png",
   },
   {
-    id: 3,
-    title: "Root% Design Studio",
-    category: "Logo Design",
-    image: "/api/files/input_file_2.png",
+    id: "root",
+    title: "root%",
+    category: "Studio Identity",
+    note: "Design Studio",
+    kind: "graphics",
+    aspect: "square",
+    image: "/assets/aistudio/root_f40e8382.png",
   },
   {
-    id: 4,
-    title: "NYC Anywhere Studio",
-    category: "Visual Identity",
-    image: "/api/files/input_file_3.png",
+    id: "chamber-jett",
+    title: "Chamber: Nice Cheats Jett",
+    category: "Valorant Thumbnail",
+    note: "16:9",
+    kind: "thumbnails",
+    aspect: "video",
+    image: "/assets/aistudio/afHFqS2_16364226.jpg",
   },
   {
-    id: 5,
-    title: "Wesstjett Thumbnail",
-    category: "Social Media Design",
-    image: "/api/files/input_file_4.png",
+    id: "circle",
+    title: "circle art studio",
+    category: "Visual Mark",
+    note: "Art Studio",
+    kind: "graphics",
+    aspect: "square",
+    image: "/assets/aistudio/circle_328dee99.png",
+  },
+  {
+    id: "sage-kunai",
+    title: "Sage: Your Aim Is Crazy!",
+    category: "Valorant Thumbnail",
+    note: "16:9",
+    kind: "thumbnails",
+    aspect: "video",
+    image: "/assets/aistudio/vV5FQyH_de60f76f.png",
+  },
+  {
+    id: "clove-breeze",
+    title: "Clove & Sheriff on Breeze",
+    category: "Valorant Thumbnail",
+    note: "16:9",
+    kind: "thumbnails",
+    aspect: "video",
+    image: "/assets/aistudio/UHWGktO_20743c69.jpg",
   },
 ];
 
-function getOrbitalRadius(width: number): number {
-  if (width < 480) return 128;
-  if (width < 768) return 195;
-  if (width < 1024) return 290;
-  return 380;
+interface OrbitMetrics {
+  radius: number;
+  cardW: number;
+  cardH: number;
 }
 
-function FallbackArtwork({
-  project,
-  index,
-  large = false,
-}: {
-  project: DesignProject;
-  index: number;
-  large?: boolean;
-}) {
-  return (
-    <div
-      className={
-        large
-          ? "w-full max-w-xl aspect-[4/3] rounded-2xl border border-paper/20 bg-zinc-900 text-paper p-8 sm:p-12 flex flex-col justify-between shadow-2xl"
-          : "w-full h-full bg-zinc-100 dark:bg-zinc-900 text-ink p-4 sm:p-5 flex flex-col justify-between relative overflow-hidden"
-      }
-      style={{
-        backgroundImage: large
-          ? "radial-gradient(rgba(228,226,221,0.12) 1px, transparent 1px)"
-          : "radial-gradient(rgba(128,128,128,0.18) 1px, transparent 1px)",
-        backgroundSize: "18px 18px",
-      }}
-    >
-      <div className="flex items-center justify-between gap-2 text-[10px] sm:text-xs font-mono tracking-widest opacity-70">
-        <span className="tabular-nums">0{index + 1}</span>
-        <ImageOff className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-      </div>
+function computeOrbitMetrics(width: number, height: number): OrbitMetrics {
+  let cardW = 232;
+  let cardH = 172;
+  if (width < 480) {
+    cardW = 104;
+    cardH = 80;
+  } else if (width < 768) {
+    cardW = 152;
+    cardH = 114;
+  } else if (width < 1024) {
+    cardW = 194;
+    cardH = 144;
+  }
 
-      <div className="text-left">
-        <p
-          className={
-            large
-              ? "text-xs font-mono uppercase tracking-[0.25em] text-paper/65 mb-2"
-              : "text-[10px] font-mono uppercase tracking-wider text-zinc-600 dark:text-zinc-400 mb-1 line-clamp-1"
-          }
-        >
-          {project.category}
-        </p>
-        <h3
-          className={
-            large
-              ? "text-2xl sm:text-3xl font-bold text-paper tracking-tight"
-              : "text-sm sm:text-base font-bold text-ink leading-snug line-clamp-2"
-          }
-        >
-          {project.title}
-        </h3>
-      </div>
-    </div>
-  );
+  const halfDiag = Math.hypot(cardW, cardH) / 2;
+  const maxRx = width / 2 - halfDiag - 16;
+  const maxRy = height / 2 - halfDiag - 16;
+  const radius = Math.max(104, Math.min(maxRx, maxRy, 455));
+
+  return {
+    radius: Math.round(radius),
+    cardW,
+    cardH,
+  };
 }
 
 export function RadialScrollGallery() {
   const containerRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
   const galleryRef = useRef<HTMLDivElement>(null);
-  const [selectedProject, setSelectedProject] = useState<DesignProject | null>(
-    null
+
+  const [filter, setFilter] = useState<CategoryFilter>("all");
+  const [viewMode, setViewMode] = useState<ViewMode>("orbit");
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [failedIds, setFailedIds] = useState<Record<string, boolean>>({});
+  const [orbitMetrics, setOrbitMetrics] = useState<OrbitMetrics>({
+    radius: 330,
+    cardW: 232,
+    cardH: 172,
+  });
+
+  const filteredWorks = useMemo(() => {
+    if (filter === "all") return visualWorks;
+    return visualWorks.filter((item) => item.kind === filter);
+  }, [filter]);
+
+  const graphicsList = useMemo(
+    () => visualWorks.filter((item) => item.kind === "graphics"),
+    []
   );
-  const [failedImages, setFailedImages] = useState<Record<number, boolean>>({});
+  const thumbnailsList = useMemo(
+    () => visualWorks.filter((item) => item.kind === "thumbnails"),
+    []
+  );
 
+  // Measure live stage dimensions in Orbit mode so cards never clip on short laptops or narrow phones
   useEffect(() => {
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setSelectedProject(null);
-      }
+    if (viewMode !== "orbit" || !stageRef.current) return;
+
+    const updateMetrics = () => {
+      if (!stageRef.current) return;
+      const rect = stageRef.current.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
+      const next = computeOrbitMetrics(rect.width, rect.height);
+      setOrbitMetrics((prev) =>
+        Math.abs(prev.radius - next.radius) <= 2 &&
+        prev.cardW === next.cardW &&
+        prev.cardH === next.cardH
+          ? prev
+          : next
+      );
     };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, []);
 
+    updateMetrics();
+
+    const observer = new ResizeObserver(updateMetrics);
+    observer.observe(stageRef.current);
+    window.addEventListener("resize", updateMetrics);
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", updateMetrics);
+    };
+  }, [viewMode]);
+
+  // GSAP scroll-driven rotation only in Orbit mode
   useEffect(() => {
+    if (viewMode !== "orbit") {
+      ScrollTrigger.refresh();
+      return;
+    }
     if (!containerRef.current || !galleryRef.current) return;
 
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
-    let ctx = gsap.context(() => {}, containerRef);
+    const ctx = gsap.context(() => {
+      if (!galleryRef.current || !containerRef.current) return;
+      const items = galleryRef.current.querySelectorAll(".gallery-item");
+      const totalItems = items.length;
+      if (totalItems === 0) return;
 
-    const setupOrbit = () => {
-      ctx.revert();
-      ctx = gsap.context(() => {
-        if (!galleryRef.current || !containerRef.current) return;
-        const items = galleryRef.current.querySelectorAll(".gallery-item");
-        const totalItems = items.length;
-        const radius = getOrbitalRadius(window.innerWidth);
+      const { radius } = orbitMetrics;
 
-        gsap.set(items, {
-          x: (i) => Math.cos((i / totalItems) * Math.PI * 2) * radius,
-          y: (i) => Math.sin((i / totalItems) * Math.PI * 2) * radius,
-          rotation: (i) => (i / totalItems) * 360 + 90,
+      gsap.set(galleryRef.current, { rotation: 0 });
+      gsap.set(items, {
+        x: (i) => Math.cos((i / totalItems) * Math.PI * 2) * radius,
+        y: (i) => Math.sin((i / totalItems) * Math.PI * 2) * radius,
+        rotation: (i) => (i / totalItems) * 360 + 90,
+      });
+
+      if (!prefersReducedMotion) {
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: containerRef.current,
+            start: "center center",
+            end: "+=1600",
+            scrub: 1,
+            pin: true,
+            anticipatePin: 1,
+            invalidateOnRefresh: true,
+          },
         });
 
-        if (!prefersReducedMotion) {
-          const tl = gsap.timeline({
-            scrollTrigger: {
-              trigger: containerRef.current,
-              start: "top top",
-              end: "+=1800",
-              scrub: 1,
-              pin: true,
-              anticipatePin: 1,
-              invalidateOnRefresh: true,
-            },
-          });
+        tl.to(galleryRef.current, {
+          rotation: 360,
+          ease: "none",
+        });
+      }
+    }, containerRef);
 
-          tl.to(galleryRef.current, {
-            rotation: 360,
-            ease: "none",
-          });
-        }
-      }, containerRef);
-    };
-
-    setupOrbit();
-
-    let resizeTimer: number | undefined;
-    const handleResize = () => {
-      window.clearTimeout(resizeTimer);
-      resizeTimer = window.setTimeout(() => {
-        setupOrbit();
-        ScrollTrigger.refresh();
-      }, 150);
-    };
-
-    window.addEventListener("resize", handleResize);
+    ScrollTrigger.refresh();
 
     return () => {
-      window.clearTimeout(resizeTimer);
-      window.removeEventListener("resize", handleResize);
       ctx.revert();
     };
-  }, []);
+  }, [viewMode, filter, orbitMetrics.radius, orbitMetrics.cardW, orbitMetrics.cardH]);
 
-  const markImageFailed = (id: number) => {
-    setFailedImages((prev) => (prev[id] ? prev : { ...prev, [id]: true }));
+  const markFailed = (id: string) => {
+    setFailedIds((prev) => (prev[id] ? prev : { ...prev, [id]: true }));
   };
 
-  const selectedIndex = selectedProject
-    ? projects.findIndex((p) => p.id === selectedProject.id)
+  const selectedIndex = selectedId
+    ? visualWorks.findIndex((item) => item.id === selectedId)
     : -1;
+  const selectedItem = selectedIndex >= 0 ? visualWorks[selectedIndex] : null;
+
+  const filterTabs: { id: CategoryFilter; label: string; count: number }[] = [
+    { id: "all", label: "All", count: 7 },
+    { id: "graphics", label: "Graphic Design", count: 3 },
+    { id: "thumbnails", label: "Thumbnails", count: 4 },
+  ];
+
+  const outerRingDiameter = orbitMetrics.radius * 2;
+  const innerRingDiameter = Math.round(orbitMetrics.radius * 1.38);
 
   return (
     <section
-      aria-label="Featured graphic design orbit"
+      id="design"
+      aria-label="Graphic design and thumbnail showcase"
       ref={containerRef}
-      className="relative min-h-[85vh] h-screen w-full overflow-hidden bg-paper flex items-center justify-center px-4"
+      className={
+        viewMode === "orbit"
+          ? "relative min-h-[680px] sm:min-h-[860px] lg:min-h-[1120px] w-full overflow-hidden bg-paper border-t border-ink/5 pt-16 sm:pt-20 flex flex-col"
+          : "relative py-16 sm:py-24 px-4 sm:px-6 bg-paper border-t border-ink/5"
+      }
     >
-      <div className="relative z-10 text-center pointer-events-none max-w-xs sm:max-w-md px-4">
-        <h2 className="text-[clamp(1.75rem,4.5vw,3.75rem)] font-bold tracking-tighter text-ink mb-2 sm:mb-4 text-balance">
-          Graphic Design
-        </h2>
-        <p className="text-xs sm:text-base text-zinc-700 dark:text-zinc-300 mx-auto leading-relaxed">
-          A collection of visual experiences, branding, and digital art.
-        </p>
-      </div>
+      {/* Top Header & Interactive Mode Controls */}
+      <div
+        className={
+          viewMode === "orbit"
+            ? "relative z-30 w-full max-w-6xl mx-auto px-4 sm:px-6 pt-3 pb-2 flex flex-wrap items-center justify-between gap-3 shrink-0"
+            : "container max-w-6xl mx-auto mb-10 sm:mb-14 flex flex-col md:flex-row md:items-end justify-between gap-6"
+        }
+      >
+        {viewMode === "grid" && (
+          <div>
+            <h2 className="text-[clamp(1.875rem,4vw,3rem)] font-bold text-ink mb-3 text-balance">
+              Graphic &amp; Thumbnail Design
+            </h2>
+            <p className="text-base sm:text-lg text-zinc-700 dark:text-zinc-300 max-w-xl leading-relaxed">
+              Studio brand marks and 16:9 gaming thumbnails. Switch between Orbit and Grid views anytime.
+            </p>
+          </div>
+        )}
 
-      <div ref={galleryRef} className="absolute left-1/2 top-1/2 w-0 h-0">
-        {projects.map((project, i) => {
-          const isFailed = Boolean(failedImages[project.id]);
-          return (
+        <div
+          className={
+            viewMode === "orbit"
+              ? "w-full flex flex-wrap items-center justify-between gap-3"
+              : "flex flex-wrap items-center gap-3"
+          }
+        >
+          {/* Category Filter Control */}
+          <div
+            role="group"
+            aria-label="Filter visual work by category"
+            className="inline-flex items-center gap-1 p-1 rounded-lg bg-ink/5 border border-ink/10 overflow-x-auto max-w-full"
+          >
+            {filterTabs.map((tab) => {
+              const isActive = filter === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setFilter(tab.id)}
+                  className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/50 ${
+                    isActive
+                      ? "bg-ink text-paper shadow-xs"
+                      : "text-zinc-700 dark:text-zinc-300 hover:text-ink hover:bg-ink/10"
+                  }`}
+                >
+                  {tab.label}{" "}
+                  <span className="font-mono opacity-70 tabular-nums">
+                    ({tab.count})
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Orbit vs Grid Mode Switcher */}
+          <div
+            role="group"
+            aria-label="Switch showcase layout"
+            className="inline-flex items-center gap-1 p-1 rounded-lg bg-ink/5 border border-ink/10 shrink-0"
+          >
             <button
               type="button"
-              key={project.id}
-              onClick={() => setSelectedProject(project)}
-              aria-label={`Preview ${project.title} (${project.category})`}
-              className="gallery-item absolute -translate-x-1/2 -translate-y-1/2 w-28 h-40 sm:w-44 sm:h-60 lg:w-60 lg:h-76 group cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink rounded-2xl"
+              onClick={() => setViewMode("orbit")}
+              aria-pressed={viewMode === "orbit"}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/50 ${
+                viewMode === "orbit"
+                  ? "bg-ink text-paper shadow-xs"
+                  : "text-zinc-700 dark:text-zinc-300 hover:text-ink hover:bg-ink/10"
+              }`}
             >
-              <div className="relative w-full h-full overflow-hidden rounded-2xl border border-ink/15 bg-white dark:bg-zinc-900 transition-transform duration-300 group-hover:scale-105 shadow-lg">
-                {!isFailed ? (
-                  <>
-                    <img
-                      src={project.image}
-                      alt={project.title}
-                      onError={() => markImageFailed(project.id)}
-                      className="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity duration-300"
-                      referrerPolicy="no-referrer"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent opacity-100 md:opacity-0 md:group-hover:opacity-100 md:group-focus-visible:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-3 sm:p-5">
-                      <p className="text-[9px] sm:text-xs font-mono text-white/80 uppercase tracking-widest mb-0.5 truncate">
-                        {project.category}
-                      </p>
-                      <h3 className="text-xs sm:text-base font-bold text-white leading-tight line-clamp-2">
-                        {project.title}
-                      </h3>
-                    </div>
-                  </>
-                ) : (
-                  <FallbackArtwork project={project} index={i} />
-                )}
-              </div>
+              <Orbit className="w-3.5 h-3.5" aria-hidden="true" />
+              Orbit
             </button>
-          );
-        })}
+            <button
+              type="button"
+              onClick={() => setViewMode("grid")}
+              aria-pressed={viewMode === "grid"}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/50 ${
+                viewMode === "grid"
+                  ? "bg-ink text-paper shadow-xs"
+                  : "text-zinc-700 dark:text-zinc-300 hover:text-ink hover:bg-ink/10"
+              }`}
+            >
+              <LayoutGrid className="w-3.5 h-3.5" aria-hidden="true" />
+              Grid
+            </button>
+          </div>
+        </div>
       </div>
 
-      <AnimatePresence>
-        {selectedProject && (
-          <motion.div
-            role="dialog"
-            aria-modal="true"
-            aria-label={`${selectedProject.title} preview`}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setSelectedProject(null)}
-            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4 sm:p-8 md:p-10 backdrop-blur-sm"
+      {/* Mode 1: Dynamic Viewport-Fitted Scroll Orbit */}
+      {viewMode === "orbit" ? (
+        <div
+          ref={stageRef}
+          className="relative flex-1 min-h-[580px] sm:min-h-[760px] lg:min-h-[1000px] w-full overflow-hidden flex items-center justify-center"
+        >
+          {/* Synchronized Concentric Orbital Rings */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 flex items-center justify-center"
           >
-            <motion.button
-              type="button"
-              aria-label="Close design preview"
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1 }}
-              className="absolute top-4 right-4 sm:top-6 sm:right-6 min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-full text-white/80 hover:text-white hover:bg-white/10 transition-colors z-[110] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-              onClick={() => setSelectedProject(null)}
-            >
-              <X className="w-7 h-7" />
-            </motion.button>
+            <div
+              className="rounded-full border border-ink/10 transition-[width,height] duration-200"
+              style={{
+                width: `${outerRingDiameter}px`,
+                height: `${outerRingDiameter}px`,
+              }}
+            />
+            <div
+              className="absolute rounded-full border border-dashed border-ink/15 transition-[width,height] duration-200"
+              style={{
+                width: `${innerRingDiameter}px`,
+                height: `${innerRingDiameter}px`,
+              }}
+            />
+          </div>
 
-            <motion.div
-              initial={{ opacity: 0, scale: 0.94, y: 16 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.94, y: 16 }}
-              transition={{ type: "spring", damping: 25, stiffness: 300 }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative max-w-5xl w-full max-h-[88vh] flex flex-col items-center"
-            >
-              {!failedImages[selectedProject.id] ? (
-                <img
-                  src={selectedProject.image}
-                  alt={selectedProject.title}
-                  onError={() => markImageFailed(selectedProject.id)}
-                  className="max-w-full max-h-[70vh] w-auto h-auto object-contain rounded-lg shadow-2xl"
-                  referrerPolicy="no-referrer"
-                />
-              ) : (
-                <FallbackArtwork
-                  project={selectedProject}
-                  index={Math.max(0, selectedIndex)}
-                  large
-                />
-              )}
-              <div className="mt-5 text-center px-2">
-                <p className="text-xs font-mono text-white/70 uppercase tracking-[0.25em] mb-1.5">
-                  {selectedProject.category}
-                </p>
-                <h3 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight">
-                  {selectedProject.title}
+          {/* Central Focal Copy */}
+          <div className="relative z-10 text-center pointer-events-none max-w-[140px] sm:max-w-[210px] px-2">
+            <p className="text-[10px] sm:text-xs font-mono tracking-[0.2em] text-zinc-600 dark:text-zinc-400 uppercase mb-1.5">
+              {filter === "all"
+                ? "Visual Work"
+                : filter === "graphics"
+                ? "Graphic Design"
+                : "Thumbnail Design"}
+            </p>
+            <h2 className="text-[clamp(1.125rem,2.8vw,2.125rem)] font-bold tracking-tight text-ink mb-1.5 leading-tight text-balance">
+              {filter === "all"
+                ? "Graphics & Thumbnails"
+                : filter === "graphics"
+                ? "Brand Marks"
+                : "16:9 Thumbnails"}
+            </h2>
+            <p className="text-[11px] sm:text-xs text-zinc-700 dark:text-zinc-300 leading-relaxed">
+              Scroll to rotate or click any piece.
+            </p>
+          </div>
+
+          {/* Orbiting Cards */}
+          <div ref={galleryRef} className="absolute left-1/2 top-1/2 w-0 h-0 z-20">
+            {filteredWorks.map((item, i) => {
+              const isFailed = Boolean(failedIds[item.id]);
+              return (
+                <button
+                  type="button"
+                  key={item.id}
+                  onClick={() => setSelectedId(item.id)}
+                  aria-label={`Preview ${item.title} (${item.category})`}
+                  style={{
+                    width: `${orbitMetrics.cardW}px`,
+                    height: `${orbitMetrics.cardH}px`,
+                  }}
+                  className="gallery-item absolute -translate-x-1/2 -translate-y-1/2 group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink rounded-xl sm:rounded-2xl"
+                >
+                  <div className="relative w-full h-full overflow-hidden rounded-xl sm:rounded-2xl border border-ink/15 bg-paper shadow-md group-hover:shadow-2xl transition-all duration-300 group-hover:scale-105 group-hover:border-ink/40">
+                    {!isFailed ? (
+                      <img
+                        src={item.image}
+                        alt={`${item.title} (${item.category})`}
+                        onError={() => markFailed(item.id)}
+                        className="w-full h-full object-cover opacity-95 group-hover:opacity-100 transition-opacity duration-300"
+                      />
+                    ) : (
+                      <div className="w-full h-full bg-ink/5 p-3 flex flex-col justify-between text-ink text-left">
+                        <div className="flex items-center justify-between text-[10px] font-mono opacity-70">
+                          <span className="tabular-nums">0{i + 1}</span>
+                          <ImageOff className="w-3.5 h-3.5" aria-hidden="true" />
+                        </div>
+                        <p className="text-xs font-bold line-clamp-2">
+                          {item.title}
+                        </p>
+                      </div>
+                    )}
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      ) : (
+        /* Mode 2: Aspect-Accurate Uncropped Grids */
+        <div className="container max-w-6xl mx-auto space-y-14">
+          {(filter === "all" || filter === "graphics") && (
+            <div>
+              <div className="flex items-baseline justify-between gap-4 border-b border-ink/10 pb-3 mb-6">
+                <h3 className="text-lg sm:text-xl font-bold text-ink">
+                  Graphic Design
                 </h3>
+                <span className="text-xs font-mono text-zinc-600 dark:text-zinc-400">
+                  1:1 Brand Marks
+                </span>
               </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                {graphicsList.map((item, i) => (
+                  <div key={item.id}>
+                    <GridCard
+                      item={item}
+                      index={i}
+                      failed={Boolean(failedIds[item.id])}
+                      onError={() => markFailed(item.id)}
+                      onSelect={() => setSelectedId(item.id)}
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {(filter === "all" || filter === "thumbnails") && (
+            <div>
+              <div className="flex items-baseline justify-between gap-4 border-b border-ink/10 pb-3 mb-6">
+                <h3 className="text-lg sm:text-xl font-bold text-ink">
+                  Thumbnail Design
+                </h3>
+                <span className="text-xs font-mono text-zinc-600 dark:text-zinc-400">
+                  16:9 YouTube &amp; Gaming
+                </span>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+                {thumbnailsList.map((item, i) => (
+                  <div key={item.id}>
+                    <GridCard
+                      item={item}
+                      index={i}
+                      failed={Boolean(failedIds[item.id])}
+                      onError={() => markFailed(item.id)}
+                      onSelect={() => setSelectedId(item.id)}
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      <MediaLightbox
+        item={selectedItem}
+        index={selectedIndex >= 0 ? selectedIndex : null}
+        aspect={selectedItem?.aspect ?? "square"}
+        failed={selectedItem ? Boolean(failedIds[selectedItem.id]) : false}
+        onImageError={() => {
+          if (selectedItem) markFailed(selectedItem.id);
+        }}
+        onClose={() => setSelectedId(null)}
+      />
     </section>
+  );
+}
+
+function GridCard({
+  item,
+  index,
+  failed,
+  onError,
+  onSelect,
+}: {
+  item: VisualWork;
+  index: number;
+  failed: boolean;
+  onError: () => void;
+  onSelect: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onSelect}
+      aria-label={`Preview ${item.title} (${item.category})`}
+      className="group w-full text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink rounded-2xl"
+    >
+      <div
+        className={`${
+          item.aspect === "video" ? "aspect-video" : "aspect-square"
+        } w-full overflow-hidden rounded-2xl border border-ink/10 bg-ink/5 shadow-sm group-hover:shadow-xl transition-all duration-300`}
+      >
+        {!failed ? (
+          <img
+            src={item.image}
+            alt={`${item.title} (${item.category})`}
+            onError={onError}
+            className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+          />
+        ) : (
+          <div className="w-full h-full p-6 flex flex-col justify-between text-ink">
+            <div className="flex items-center justify-between text-xs font-mono opacity-70">
+              <span className="tabular-nums">0{index + 1}</span>
+              <ImageOff className="w-4 h-4" aria-hidden="true" />
+            </div>
+            <div>
+              <p className="text-xs font-mono text-zinc-600 dark:text-zinc-400">
+                {item.category}
+              </p>
+              <p className="text-lg font-bold">{item.title}</p>
+            </div>
+          </div>
+        )}
+      </div>
+
+      <div className="mt-3.5 px-1">
+        <div className="flex items-center gap-2 text-xs font-mono text-zinc-600 dark:text-zinc-400 mb-1">
+          <span>{item.category}</span>
+          {item.note && (
+            <>
+              <span aria-hidden="true">·</span>
+              <span className="tabular-nums">{item.note}</span>
+            </>
+          )}
+        </div>
+        <h4 className="text-base sm:text-lg font-bold text-ink group-hover:underline underline-offset-4">
+          {item.title}
+        </h4>
+      </div>
+    </button>
   );
 }
