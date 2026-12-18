@@ -86,7 +86,7 @@ export function Hero() {
         className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
       >
         <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-zinc-500">Scroll to explore</span>
-        <div className="w-px h-12 bg-gradient-to-b from-blue-500/50 to-transparent" />
+        <div className="w-px h-12 bg-gradient-to-b from-ink/40 to-transparent" />
       </motion.div>
     </section>
   );

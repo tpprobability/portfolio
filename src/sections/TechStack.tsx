@@ -25,7 +25,7 @@ const programmingLanguages = [
 
 const frameworks = [
   { name: "React", icon: Layout, color: "text-blue-400" },
-  { name: "Next.js", icon: Layers, color: "text-white" },
+  { name: "Next.js", icon: Layers, color: "text-ink" },
   { name: "Node.js", icon: Server, color: "text-green-400" },
   { name: "Tailwind CSS", icon: Wind, color: "text-cyan-400" },
 ];

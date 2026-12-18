@@ -16,34 +16,34 @@ interface DesignProject {
 
 const projects: DesignProject[] = [
   {
-    id: 2,
+    id: 1,
     title: "Jet Engine Blueprint",
     category: "Technical Illustration",
-    image: "https://i.ibb.co.com/TMCcWTKN/jet-engine.png",
+    image: "/api/files/input_file_0.png",
+  },
+  {
+    id: 2,
+    title: "Bytes Creative Studio",
+    category: "Branding & Identity",
+    image: "/api/files/input_file_1.png",
   },
   {
     id: 3,
-    title: "Bytes Creative Studio",
-    category: "Branding & Identity",
-    image: "https://i.ibb.co.com/Mxtb6mGz/bytes.png",
+    title: "Root% Design Studio",
+    category: "Logo Design",
+    image: "/api/files/input_file_2.png",
   },
   {
     id: 4,
-    title: "Root% Design Studio",
-    category: "Logo Design",
-    image: "https://i.ibb.co.com/zWHsptgY/root.png",
+    title: "NYC Anywhere Studio",
+    category: "Visual Identity",
+    image: "/api/files/input_file_3.png",
   },
   {
     id: 5,
-    title: "NYC Anywhere Studio",
-    category: "Visual Identity",
-    image: "https://i.ibb.co.com/Jw5xnWSm/nyc.png",
-  },
-  {
-    id: 1,
     title: "Wesstjett Thumbnail",
     category: "Social Media Design",
-    image: "https://i.ibb.co.com/XrG6RJhR/She-s.png",
+    image: "/api/files/input_file_4.png",
   },
 ];
 
@@ -55,34 +55,36 @@ export function RadialScrollGallery() {
   useEffect(() => {
     if (!containerRef.current || !galleryRef.current) return;
 
-    const items = galleryRef.current.querySelectorAll(".gallery-item");
-    const totalItems = items.length;
-    const radius = window.innerWidth > 768 ? 400 : 250;
+    const ctx = gsap.context(() => {
+      const items = galleryRef.current!.querySelectorAll(".gallery-item");
+      const totalItems = items.length;
+      const radius = window.innerWidth > 768 ? 400 : 220;
 
-    gsap.set(items, {
-      x: (i) => Math.cos((i / totalItems) * Math.PI * 2) * radius,
-      y: (i) => Math.sin((i / totalItems) * Math.PI * 2) * radius,
-      rotation: (i) => (i / totalItems) * 360 + 90,
-    });
+      gsap.set(items, {
+        x: (i) => Math.cos((i / totalItems) * Math.PI * 2) * radius,
+        y: (i) => Math.sin((i / totalItems) * Math.PI * 2) * radius,
+        rotation: (i) => (i / totalItems) * 360 + 90,
+      });
 
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: containerRef.current,
-        start: "top top",
-        end: "+=2000",
-        scrub: 1,
-        pin: true,
-        anticipatePin: 1,
-      },
-    });
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: containerRef.current,
+          start: "top top",
+          end: "+=2000",
+          scrub: 1,
+          pin: true,
+          anticipatePin: 1,
+        },
+      });
 
-    tl.to(galleryRef.current, {
-      rotation: 360,
-      ease: "none",
-    });
+      tl.to(galleryRef.current, {
+        rotation: 360,
+        ease: "none",
+      });
+    }, containerRef);
 
     return () => {
-      ScrollTrigger.getAll().forEach((t) => t.kill());
+      ctx.revert();
     };
   }, []);
 
