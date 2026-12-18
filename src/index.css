@@ -23,6 +23,11 @@
     --ink: #e4e2dd;
   }
 
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
+  }
+
   body {
     @apply bg-paper text-ink font-sans antialiased transition-colors duration-300 overflow-x-hidden;
   }
@@ -42,5 +47,5 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  @apply bg-zinc-300 rounded-full hover:bg-zinc-400 transition-colors;
+  @apply bg-zinc-400 dark:bg-zinc-700 rounded-full hover:bg-zinc-500 dark:hover:bg-zinc-600 transition-colors;
 }

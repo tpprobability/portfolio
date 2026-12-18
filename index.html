@@ -5,6 +5,57 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Rasad — Developer &amp; Designer Portfolio</title>
     <meta name="description" content="A premium, futuristic portfolio showcasing software engineering and graphic design projects." />
+    <script>
+      (function () {
+        window.addEventListener(
+          "error",
+          function (event) {
+            var src = (event && event.filename) || "";
+            var msg = (event && event.message) || "";
+            var stack = (event && event.error && event.error.stack) || "";
+            var isExtension =
+              src.indexOf("chrome-extension://") === 0 ||
+              src.indexOf("moz-extension://") === 0 ||
+              stack.indexOf("chrome-extension://") !== -1 ||
+              stack.indexOf("moz-extension://") !== -1;
+            if (isExtension && msg.indexOf("Cannot set property fetch") !== -1) {
+              event.preventDefault();
+              event.stopImmediatePropagation();
+            }
+          },
+          true
+        );
+
+        try {
+          var desc =
+            Object.getOwnPropertyDescriptor(window, "fetch") ||
+            Object.getOwnPropertyDescriptor(Window.prototype, "fetch");
+          if (
+            desc &&
+            desc.configurable &&
+            typeof desc.get === "function" &&
+            !desc.set
+          ) {
+            var customFetch = null;
+            var originalGet = desc.get;
+            Object.defineProperty(window, "fetch", {
+              configurable: true,
+              enumerable: desc.enumerable !== false,
+              get: function () {
+                return customFetch !== null ? customFetch : originalGet.call(this);
+              },
+              set: function (nextFetch) {
+                if (typeof nextFetch === "function") {
+                  customFetch = nextFetch;
+                }
+              },
+            });
+          }
+        } catch (_e) {
+          // Ignore non-configurable descriptors in locked runtimes
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

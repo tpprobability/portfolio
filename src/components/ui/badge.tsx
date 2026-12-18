@@ -11,9 +11,9 @@ const badgeVariants = cva(
         default:
           "border-transparent bg-ink text-paper hover:bg-ink/80",
         secondary:
-          "border-transparent bg-zinc-100 text-ink hover:bg-zinc-200",
+          "border-transparent bg-ink/10 text-ink hover:bg-ink/20",
         destructive:
-          "border-transparent bg-destructive text-destructive-foreground hover:bg-destructive/80",
+          "border-transparent bg-red-600 text-white hover:bg-red-500",
         outline: "text-ink border-ink/20",
       },
     },

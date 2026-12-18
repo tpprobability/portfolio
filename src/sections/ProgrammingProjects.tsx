@@ -45,14 +45,14 @@ const projects = [
 
 export function ProgrammingProjects() {
   return (
-    <section id="projects" className="py-24 px-6 bg-paper">
+    <section id="projects" className="py-16 sm:py-24 px-4 sm:px-6 bg-paper">
       <div className="container max-w-6xl mx-auto">
-        <div className="mb-16">
+        <div className="mb-10 sm:mb-16">
           <motion.h2
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="text-3xl md:text-5xl font-bold text-ink mb-4"
+            className="text-[clamp(1.875rem,4vw,3rem)] font-bold text-ink mb-4 text-balance"
           >
             Programming Projects
           </motion.h2>
@@ -61,20 +61,20 @@ export function ProgrammingProjects() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="text-zinc-600 max-w-xl"
+            className="text-base sm:text-lg text-zinc-700 dark:text-zinc-300 max-w-xl leading-relaxed"
           >
             A selection of software engineering projects, ranging from AI tools to automation scripts and web applications.
           </motion.p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
           {projects.map((project, i) => (
             <motion.div
               key={project.title}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: i * 0.1 }}
+              transition={{ delay: i * 0.08 }}
             >
               <ProjectCard {...project} />
             </motion.div>
