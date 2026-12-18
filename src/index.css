@@ -26,10 +26,13 @@
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 4.5rem;
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
   }
 
   body {
-    @apply bg-paper text-ink font-sans antialiased transition-colors duration-300 overflow-x-hidden;
+    @apply bg-paper text-ink font-sans antialiased transition-colors duration-300;
+    overflow-x: clip;
   }
 }
 

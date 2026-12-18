@@ -50,14 +50,14 @@ const projects = [
 
 export function ProgrammingProjects() {
   return (
-    <section id="projects" className="py-16 sm:py-24 px-4 sm:px-6 bg-paper">
+    <section id="projects" className="py-12 sm:py-24 px-4 sm:px-6 bg-paper">
       <div className="container max-w-6xl mx-auto">
-        <div className="mb-10 sm:mb-16">
+        <div className="mb-8 sm:mb-16">
           <motion.h2
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="text-[clamp(1.875rem,4vw,3rem)] font-bold text-ink mb-4 text-balance"
+            className="text-[clamp(1.75rem,4vw,3rem)] font-bold text-ink mb-2.5 sm:mb-4 text-balance"
           >
             GitHub Projects
           </motion.h2>
@@ -66,13 +66,13 @@ export function ProgrammingProjects() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="text-base sm:text-lg text-zinc-700 dark:text-zinc-300 max-w-xl leading-relaxed"
+            className="text-sm sm:text-lg text-zinc-700 dark:text-zinc-300 max-w-xl leading-relaxed"
           >
             Software utilities, bots, and web tools written in C++, Python, and TypeScript.
           </motion.p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
           {projects.map((project, i) => (
             <motion.div
               key={project.title}

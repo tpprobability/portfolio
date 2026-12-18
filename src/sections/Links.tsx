@@ -19,13 +19,13 @@ const socialLinks = [
 
 export function Links() {
   return (
-    <section id="contact" className="py-16 sm:py-24 px-4 sm:px-6 bg-paper">
+    <section id="contact" className="py-12 sm:py-24 px-4 sm:px-6 bg-paper">
       <div className="container max-w-4xl mx-auto text-center">
         <motion.h2
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-[clamp(1.875rem,4vw,3rem)] font-bold text-ink mb-10 sm:mb-12 text-balance"
+          className="text-[clamp(1.75rem,4vw,3rem)] font-bold text-ink mb-8 sm:mb-12 text-balance"
         >
           Let's Connect
         </motion.h2>
@@ -43,7 +43,7 @@ export function Links() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
-                className="group flex flex-col items-center gap-3 text-zinc-700 dark:text-zinc-300 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/50 rounded-2xl p-1"
+                className="group flex flex-col items-center gap-3 text-zinc-700 dark:text-zinc-300 active:scale-95 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/50 rounded-2xl p-1"
               >
                 <div
                   className={cn(

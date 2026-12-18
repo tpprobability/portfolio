@@ -1,6 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
+import { ThemeToggle } from "@/src/components/ui/theme-toggle";
 
 const navLinks = [
   { label: "About", href: "#about" },
@@ -11,6 +12,7 @@ const navLinks = [
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -18,9 +20,22 @@ export function Navbar() {
         setMobileOpen(false);
       }
     };
+    const handlePointerDown = (event: PointerEvent) => {
+      if (
+        mobileOpen &&
+        headerRef.current &&
+        !headerRef.current.contains(event.target as Node)
+      ) {
+        setMobileOpen(false);
+      }
+    };
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, []);
+    window.addEventListener("pointerdown", handlePointerDown);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("pointerdown", handlePointerDown);
+    };
+  }, [mobileOpen]);
 
   const handleNavClick = (href: string) => {
     setMobileOpen(false);
@@ -32,9 +47,12 @@ export function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-ink/10 bg-paper/85 backdrop-blur-md transition-colors duration-300">
-      {/* Strict 3-zone top bar: Brand wordmark, 4 nav links, 1 primary CTA */}
-      <div className="container max-w-7xl mx-auto h-14 px-4 sm:px-6 flex items-center justify-between gap-8">
+    <header
+      ref={headerRef}
+      className="sticky top-0 z-50 w-full border-b border-ink/10 bg-paper/90 backdrop-blur-md transition-colors duration-300"
+    >
+      {/* Strict 3-zone top bar: Brand wordmark, 4 nav links, right action cluster */}
+      <div className="container max-w-7xl mx-auto h-14 px-4 sm:px-6 flex items-center justify-between gap-4 sm:gap-8">
         <a
           href="#top"
           onClick={(e) => {
@@ -65,7 +83,7 @@ export function Navbar() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <button
             type="button"
             onClick={() => handleNavClick("#contact")}
@@ -74,12 +92,16 @@ export function Navbar() {
             Contact
           </button>
 
+          <div className="md:hidden flex items-center">
+            <ThemeToggle compact />
+          </div>
+
           <button
             type="button"
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="md:hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] -mr-2 rounded-md text-ink hover:bg-ink/10 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/50"
+            className="md:hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] -mr-2 rounded-md text-ink hover:bg-ink/10 active:bg-ink/15 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/50"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -96,7 +118,7 @@ export function Navbar() {
             transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
             className="md:hidden overflow-hidden border-t border-ink/10 bg-paper"
           >
-            <div className="px-4 py-4 flex flex-col gap-1">
+            <div className="px-4 py-3 flex flex-col gap-1">
               {navLinks.map((item) => (
                 <a
                   key={item.href}
@@ -105,7 +127,7 @@ export function Navbar() {
                     e.preventDefault();
                     handleNavClick(item.href);
                   }}
-                  className="min-h-[44px] flex items-center px-3 rounded-md text-sm font-medium text-ink hover:bg-ink/5 transition-colors"
+                  className="min-h-[44px] flex items-center px-3 rounded-lg text-sm font-medium text-ink hover:bg-ink/10 active:bg-ink/15 transition-colors"
                 >
                   {item.label}
                 </a>
@@ -113,7 +135,7 @@ export function Navbar() {
               <button
                 type="button"
                 onClick={() => handleNavClick("#contact")}
-                className="mt-2 min-h-[44px] w-full flex items-center justify-center px-4 py-2 rounded-md text-sm font-medium bg-ink text-paper hover:bg-ink/90 transition-colors cursor-pointer"
+                className="mt-2 min-h-[44px] w-full flex items-center justify-center px-4 py-2 rounded-lg text-sm font-medium bg-ink text-paper hover:bg-ink/90 active:scale-[0.98] transition-all cursor-pointer"
               >
                 Contact
               </button>

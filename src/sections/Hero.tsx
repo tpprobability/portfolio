@@ -23,24 +23,24 @@ export function Hero() {
   return (
     <section
       id="top"
-      className="relative min-h-[calc(100vh-3.5rem)] flex flex-col items-center justify-center px-4 sm:px-6 pt-16 pb-12 sm:pt-20 sm:pb-16 overflow-hidden"
+      className="relative min-h-[calc(100svh-3.5rem)] flex flex-col items-center justify-center px-4 sm:px-6 pt-8 pb-10 sm:pt-20 sm:pb-16 overflow-hidden"
     >
       <BackgroundPaths />
 
-      {/* Theme Toggle Positioned Top Right Below Sticky Header */}
-      <div className="absolute top-4 right-4 sm:top-6 sm:right-8 z-30">
+      {/* Desktop Theme Toggle (Mobile places toggle inside sticky top header) */}
+      <div className="hidden md:block absolute top-6 right-8 z-30">
         <ThemeToggle />
       </div>
 
-      <div className="container max-w-5xl mx-auto text-center z-10 pt-8 sm:pt-4">
+      <div className="container max-w-5xl mx-auto text-center z-10 sm:pt-4">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
         >
-          <p className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-xs font-mono tracking-wider text-zinc-700 dark:text-zinc-300 mb-6 sm:mb-8">
+          <p className="flex flex-wrap items-center justify-center gap-x-2 sm:gap-x-2.5 gap-y-1 text-[11px] sm:text-xs font-mono tracking-wider text-zinc-700 dark:text-zinc-300 mb-5 sm:mb-8">
             {disciplines.map((tag, i) => (
-              <span key={tag} className="inline-flex items-center gap-2.5 whitespace-nowrap">
+              <span key={tag} className="inline-flex items-center gap-2 sm:gap-2.5 whitespace-nowrap">
                 <span>{tag}</span>
                 {i < disciplines.length - 1 && (
                   <span aria-hidden="true" className="text-zinc-400 dark:text-zinc-500">
@@ -51,21 +51,21 @@ export function Hero() {
             ))}
           </p>
 
-          <h1 className="text-[clamp(2.25rem,6vw,5.25rem)] leading-[1.06] font-bold tracking-tighter text-ink mb-6 text-balance">
+          <h1 className="text-[clamp(2.125rem,6vw,5.25rem)] leading-[1.06] font-bold tracking-tighter text-ink mb-5 sm:mb-6 text-balance">
             Rasad{" "}
             <span className="block font-serif italic mt-1">
               Software Developer &amp; Designer
             </span>
           </h1>
 
-          <p className="text-base sm:text-lg md:text-xl text-zinc-700 dark:text-zinc-300 max-w-2xl mx-auto mb-8 sm:mb-10 leading-relaxed">
+          <p className="text-sm sm:text-lg md:text-xl text-zinc-700 dark:text-zinc-300 max-w-2xl mx-auto mb-7 sm:mb-10 leading-relaxed">
             I build desktop and web utilities in C++, Python, and TypeScript, alongside minimalist brand marks and YouTube thumbnails.
           </p>
 
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 max-w-md sm:max-w-none mx-auto">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-2.5 sm:gap-4 max-w-sm sm:max-w-none mx-auto">
             <Button
               size="lg"
-              className="w-full sm:w-auto min-h-[44px] group cursor-pointer"
+              className="w-full sm:w-auto min-h-[46px] group cursor-pointer active:scale-[0.98] transition-transform"
               onClick={() => scrollTo("projects")}
             >
               GitHub Projects
@@ -74,7 +74,7 @@ export function Hero() {
             <Button
               variant="secondary"
               size="lg"
-              className="w-full sm:w-auto min-h-[44px] cursor-pointer"
+              className="w-full sm:w-auto min-h-[46px] cursor-pointer active:scale-[0.98] transition-transform"
               asChild
             >
               <a
@@ -89,7 +89,7 @@ export function Hero() {
             <Button
               variant="ghost"
               size="lg"
-              className="w-full sm:w-auto min-h-[44px] cursor-pointer"
+              className="w-full sm:w-auto min-h-[46px] cursor-pointer active:scale-[0.98] transition-transform"
               onClick={() => scrollTo("design")}
             >
               Graphics &amp; Thumbnails
@@ -102,12 +102,12 @@ export function Hero() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.8, duration: 0.8 }}
-        className="relative z-10 mt-12 sm:mt-16 flex flex-col items-center gap-2"
+        className="relative z-10 mt-8 sm:mt-16 flex flex-col items-center gap-2"
       >
-        <span className="text-xs font-mono tracking-[0.18em] text-zinc-600 dark:text-zinc-400">
+        <span className="text-[11px] sm:text-xs font-mono tracking-[0.18em] text-zinc-600 dark:text-zinc-400">
           Scroll to explore
         </span>
-        <div className="w-px h-10 sm:h-12 bg-gradient-to-b from-ink/40 to-transparent" />
+        <div className="w-px h-8 sm:h-12 bg-gradient-to-b from-ink/40 to-transparent" />
       </motion.div>
     </section>
   );
